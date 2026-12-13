@@ -1,0 +1,8 @@
+{
+  "remote": "<user>@<gpu-server>",
+  "remote_dir": "/path/on/server/planktonclass/PI10",
+  "remote_env": "/path/on/server/envs/planktonclass-gpu",
+  "qarchive_root": "/mnt/<qarchive-share>",
+  "qarchive_user": "<user>",
+  "qarchive_domain": "<domain>"
+}

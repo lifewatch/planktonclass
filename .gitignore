@@ -183,3 +183,11 @@ PI10/VLIZ-Pi-10_processing - variation with new updates.py
 PI10/VLIZ-Pi-10_processing.py
 
 PI10/predict_gpu_config_v2.json
+
+# PI10: private / local-only files (server names, folders, logins)
+PI10/pi10_remote.local.json
+PI10/predict_gpu_config*.json
+!PI10/predict_gpu_config.example.json
+PI10/run_logs/
+# PI10: old versions, kept only locally
+PI10/archive/

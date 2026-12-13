@@ -1,0 +1,48 @@
+{
+  "paths": {
+    "pi10_root": "/absolute/path/to/plankton-imager-10",
+    "source_dir": "processed/<run-folder>",
+    "work_dir": "not_processed/GPU_ENVIRONMENT/PI10_tempUntarred",
+    "log_dir": "not_processed/GPU_ENVIRONMENT/logs",
+    "model_dir": "not_processed/models",
+    "exiftool_path": "exiftool",
+    "quarantine_bubbles_dir": "not_processed/quarantained/quarantine-bubbles",
+    "quarantine_hitsmiss_dir": "not_processed/quarantained/quarantine-hitsmisses",
+    "quarantine_gray_edge_dir": "not_processed/quarantained/quarantine-gray-edge",
+    "quarantine_raisingfactor_dir": "not_processed/quarantained/quarantine-raisingfactor",
+    "quarantine_near_point_dir": "not_processed/quarantained/quarantine-location-50m",
+    "quarantine_nogps_dir": "not_processed/quarantained/quarantine-nogps"
+  },
+  "model": {
+    "timestamp": "<model-folder-name in not_processed/models>",
+    "model_name": "best_model.keras",
+    "top_k": 5,
+    "label_overrides": {}
+  },
+  "validation": {
+    "required_hitsmisses_rows": 10,
+    "max_miss_hit_ratio": 500,
+    "preview_bubble_threshold": 0.5,
+    "gray_edge_sample_size": 20,
+    "gray_edge_fraction": 0.01,
+    "gray_edge_mean_min": 150.0
+  },
+  "gps_quarantine": {
+    "latitude": 51.235293843807796,
+    "longitude": 2.9310864728604327,
+    "radius_m": 50
+  },
+  "run": {
+    "export_images_by_taxon": false,
+    "stale_lock_hours": 2,
+    "max_attempts_per_tar": 3
+  },
+  "performance": {
+    "use_local_scratch": true,
+    "local_scratch_dir": "/path/on/server/scratch",
+    "local_scratch_min_free_gb": 10,
+    "morphology_workers": 0,
+    "exiftool_workers": 0,
+    "copy_tar_to_work_dir": "auto"
+  }
+}
