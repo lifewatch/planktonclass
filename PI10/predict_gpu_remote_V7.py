@@ -57,6 +57,8 @@ Speed
   positions are now fixed per image (seed from the file name): a rerun gives the same
   predictions. If anything in this path fails, the script falls back to the
   planktonclass predict() ("performance.batched_prediction": false does that always).
+- Batches are predicted with predict_on_batch(), because model.predict() leaks memory on
+  every call (fixed 2026-12-16).
 - Morphology runs in parallel worker processes ("performance.morphology_workers"),
   at the same time as the prediction.
 - ExifTool runs as a few parallel processes on file lists
@@ -116,6 +118,10 @@ import tifffile as tiff
 from skimage import measure, morphology
 from skimage.color import rgb2gray
 from skimage.io import imread
+
+# scikit-image repeats this for every image (it made the job logs 25 GB).
+# The old property names still work in the installed version.
+warnings.filterwarnings("ignore", message=r"`RegionProperties\.", category=FutureWarning)
 
 
 # =============================================================================
@@ -1841,7 +1847,7 @@ class BatchedCropSequence(_KerasSequence):
                 if j not in self._futures:
                     self._futures[j] = self._executor.submit(self._build_batch, j)
             future = self._futures[idx]
-            # Keras reads the first batches twice; older ones are not needed again.
+            # Older batches are not needed again.
             for j in [k for k in self._futures if k < idx - 2]:
                 del self._futures[j]
         return future.result()
@@ -1889,7 +1895,11 @@ def _predict_batched(files, top_K):
         executor=_PREDICTION_THREADS, lookahead=PREDICTION_WORKERS + 1,
     )
     try:
-        output = np.asarray(model.predict(sequence, verbose=0))
+        # Not model.predict(sequence): Keras never frees the sequence of a predict() call,
+        # which cost ~100 MB per TAR until the server ran out of memory.
+        output = np.concatenate(
+            [np.asarray(model.predict_on_batch(sequence[i])) for i in range(len(sequence))]
+        )
     finally:
         sequence.close()
 
